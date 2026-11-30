@@ -195,11 +195,9 @@ When I post-train, I think these metrics are interesting to look at:
     I need to have a good intuition of how much throughput can I achieve on a machine.
     You do want to fix your throughput before training.
     If you have access to 24 GPU-hours, it is worth using 4 hours to double your throughput for the remaining 20 hours.
-- I should have started trying to train toy models and toy problems first.
-    I think I should build a better intuition on what successful post-training is like, before training larger models.
-    My approach has been to start with a big model and small improvements.
-    If the big model can learn the small improvements, you have the confidence to throw more GPU resources at the problem.
-    The issue with starting with small models is that they cannot achieve even the small improvements.
+- I should have started with toy models and toy problems before scaling up.
+    My approach was to start with a big model and aim for a small improvement (not clicking all the greens in bp35).
+    Given that I was not successfuly to achieve the small improvement in the big model, I should have started with getting small improvements in the small model instead.
 - In 2026, you should bet that most Kagglers still do not know how to RL models.
     If your objective is to get a gold medal, you should focus your efforts and money on inference engineering.
     I still hope that there will be Kaggle competitions that focus on post-training.
