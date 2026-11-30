@@ -22,7 +22,7 @@ I will organize my writeup into multiple sections: harness, inference, post-trai
 
 Implementation
 
-I built my harness from scratch.
+My harness was started without reference to the popular Tufa Labs Duck harness.
 There are some differences from the Tufa Labs Duck harness.
 
 - The harness has to store the results token-in token-out.
