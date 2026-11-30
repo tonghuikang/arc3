@@ -207,30 +207,18 @@ When I post-train, I think these metrics are interesting to look at:
 
 # AI coding
 
-I do not look at the code anymore.
-
-There are some things I believe the agent will not do automatically, unless you give it a lot of autonomy and GPU resources.
-
-- Use of the sessions API instead of chat completions
-- Use of a fully token-in token-out format
-
-
-AI is currently quite bad at calculating the upper bound given the GPU and environment specifications.
-The answer is usually very different from the actual throughput achieved.
-
-I think I should also optimize for my own learning.
-One thing I should have done for inference engineering is to break down how much time each part takes, and how much memory each part takes.
-They should add up to the total.
-Otherwise, something is missing and the agent is expected to find it.
-I would have learnt more this way, instead of asking to "increase overall throughput".
+I have done a lot of similar competitions, but lost to people who are relatively new to Kaggle competitions.
+All of us here have access to the same set of AI coding tools.
+I also have access to some GPU compute.
+I have expected myself to perform much better in the final leaderboard.
 
 #### Some things I learnt
 
 - I should be more comfortable with the frontier.
     I should not be limited to the ideas that I am familiar with.
     AI tools can help me understand advanced concepts that I have no prior experience in.
-- Ask for the upper bound of latency.
-    You want to have a good understanding why the system is not achieving optimal throughput.
+- Ask for the upper bound of performance.
+    I should have to have a good understanding why the system is not achieving optimal throughput.
     You want to enforce an accounting system, instead of asking for measurement every now and then.
 - Actually try to break down and understand the system.
     I did try to understand how much HBM is spent between weights, KV cache, and hidden states, in my Milestone 2 solution comparison.
