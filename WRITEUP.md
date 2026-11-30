@@ -1,13 +1,11 @@
 Public LB 40th, Private LB (not released yet), likely Silver
 
-(Work in progress, will add more links and content later)
-
 Some fun facts
 
-- In milestone 1, I was in 4th place.
-- In milestone 2, I was in 7th place, with 3 teams ahead of me deciding not to open-source.
+- In Milestone 1, I was in 4th place.
+- In Milestone 2, I was in 7th place, with 3 teams ahead of me deciding not to open-source.
 
-Unfortunately, this means that I missed both milestone prizes by one place.
+Unfortunately, this means that I missed both Milestone prizes by one place.
 
 Key ideas
 
@@ -25,7 +23,7 @@ I will organize my writeup into multiple sections: harness, inference, post-trai
 Implementation
 
 I built my harness from scratch.
-There are some difference with the Tufa Labs Duck harness.
+There are some differences from the Tufa Labs Duck harness.
 
 - The harness has to store the results token-in token-out.
 - I raise Python exceptions on game over and level clear, so the agent will stop.
@@ -35,7 +33,7 @@ There are some difference with the Tufa Labs Duck harness.
 - The image I gave is slightly different.
     It has grid numbers, which I think also makes it easier for me to review.
 
-I do not think the above changes makes makes the performance one standard deviation better than the winning Milestone 2 solution
+I do not think the above changes make the performance one standard deviation better than the winning Milestone 2 solution.
 
 I do get token-in token-out generation, which has been useful for looking at the data, and for post-training.
 
@@ -73,17 +71,17 @@ Key numbers and results
 - Throughput: about 1,300 output tokens per second (median per minute over a full run)
 
 KV cache eviction was the main idea I thought could differentiate my solution.
-I already had this idea in milestone 2, I hoped that I could have won a prize in milestone 2 and popularize this.
+I already had this idea in Milestone 2, and I hoped that I could have won a prize in Milestone 2 and popularized this.
 
 I think many other teams also arrived at this idea as well.
 The idea is actually quite obvious.
-You look at your KV cache and you wonder do you really need to keep all of them.
+You look at your KV cache and you wonder whether you really need to keep all of them.
 Instead of keeping all the tokens in the context in the KV cache, the idea is to drop some of the KV cache.
-Furthermore, Qwen Sparse Attention already do not read most of the KV cache on every decode.
+Furthermore, Qwen Sparse Attention already does not read most of the KV cache on every decode.
 
 I also made a visualization on what KV cache is being evicted: https://tonghuikang.github.io/cache-eviction/arc-agi-3
 Each token is shaded by how many of the 12 attention layers still hold it.
-You can see some coorelation between that was evicted versus what was retained.
+You can see some correlation between what was evicted and what was retained.
 
 How my cache eviction works
 
@@ -106,14 +104,14 @@ Cache eviction allows for:
 
 I would expect models to be trained with the ability to decide which parts of their cache to evict, instead of running compression.
 With this, you can effectively get models with unlimited context.
-There is currently some research on cache engineering, and I expect this makes it into mainstream models someday.
+There is currently some research on cache engineering, and I expect this to make it into mainstream models someday.
 
 Some things I learnt
-- It seems that the key ideas are: expert pruning > fp4 cache > cache eviction ~ embedding offloading ~ supervised finetuning to original model.
-    The mliestone prize solution did not explore any of these ideas.
+- It seems that the key ideas are: expert pruning > fp4 cache > cache eviction ~ embedding offloading ~ supervised fine-tuning to the original model.
+    The Milestone prize solution did not explore any of these ideas.
 - I totally missed expert pruning as an option.
     It should be an expectation that we should be decoding all 110 games in parallel.
-    Based on this condition, I should have explored what could be removed from HBM, and conclude that experts should have been pruned.
+    Based on this condition, I should have explored what could be removed from HBM, and concluded that experts should have been pruned.
 - I only discovered that I could use fp4 KV cache when I had only one submission left.
     It increased my throughput from about 880 to about 1300 output tokens per second without an apparent loss in points per token.
     Even though none of the prize-winning solutions used an fp4 cache, the 4th-highest published solution did manage to get above 20 points with an fp4 cache.
@@ -142,7 +140,7 @@ However, I was not able to make this work.
 I have also tried another trajectory generation method.
 You generate the chain of thought paragraph by paragraph, and another agent decides which paragraph is better.
 The main agent should then be better at solving the level, with more efficient actions and fewer tokens.
-However, I discovered that this is bad: you are training an agent that to believe that it never makes mistakes.
+However, I discovered that this is bad: you are training an agent to believe that it never makes mistakes.
 In any case, this still shows a feasible number of tokens with which you can train the agent to solve the problem.
 
 When I post-train, I think these metrics are interesting to look at:
@@ -155,7 +153,6 @@ When I post-train, I think these metrics are interesting to look at:
     You need to obtain the reference loss.
     At scale you might not want to do this for every token, but it is an indicator of whether you are training your model to predict the tokens with higher likelihood.
     Naively, when you train on a set of better sequences, you should get a better difference on a held-out set of sequences.
-    After thinking about this more, I do not think this should necessarily be the case.
 
 I also tried the following algorithms, unintentionally popularized by Thinking Machines:
 
@@ -170,7 +167,7 @@ I also tried the following algorithms, unintentionally popularized by Thinking M
 
 Money spent
 
-- Around $1600 of my own money, along with another $1100 of compute credits. I am grateful to a sponsor who provided me with some additional credits.
+- Around $1600 of my own money, on top of another $1100 of compute credits. I am grateful to a sponsor who provided me with some additional credits.
 
 What I learnt
 
@@ -181,15 +178,15 @@ What I learnt
     If the big model can learn the small improvements, you have the confidence to throw more GPU resources at the problem.
     The issue with starting with small models is that they cannot achieve even the small improvements.
 - I think it is good to have hands-on experience with how difficult post-training is, instead of theorizing about what post-training should be.
-- I think post-training publications post a sample of their traces on Github.
-    You can host 1GB of data on Github pages for free.
-- I should have started trying training toy models first, before scaling up.
+- I think post-training publications post a sample of their traces on GitHub.
+    You can host 1GB of data on GitHub Pages for free.
+- I should have started trying to train toy models first, before scaling up.
     I think I should build a better intuition on what successful post-training is like, before training larger models.
     However, it is difficult for ARC-AGI-3, where you need to start with a powerful model.
 - In 2026, you should bet that most Kagglers still do not know how to RL models.
     If your objective is to get a gold medal, you should focus your efforts and money on inference engineering.
-    I still hope that there will be Kaggle competitions that focuses on post-training.
-    (I have some comments on Gemma 4 Developer Agent Competition, but the competition has not ended yet)
+    I still hope that there will be Kaggle competitions that focus on post-training.
+    (I have some comments on the Gemma 4 Developer Agent Competition, but the competition has not ended yet.)
 
 
 # AI coding
@@ -223,11 +220,11 @@ I would have learnt more this way, instead of asking to "increase overall throug
 Things I learnt
 
 - I should be more comfortable with the frontier.
-- Actually try to break down and understand the system
+- Actually try to break down and understand the system.
     For the 48-way decode, how much time is spent on each layer, and on each operation.
     I did try to understand how much HBM is spent on every part of the system.
-    I should make the accounting consistently happening on every iteration, instead of being one-off.
-- Just try getting the agent to implement something baseline. You get to see what other competitors are experiencing.
+    I should make the accounting happen consistently on every iteration, instead of being a one-off.
+- Just try getting the agent to implement a baseline. You get to see what other competitors are experiencing.
 - I should invest in a better memory system.
     You want a system that does not make the same mistake twice, and understands your preferences.
 
