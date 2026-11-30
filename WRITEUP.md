@@ -260,14 +260,15 @@ I have heavily invested in a system that allows me to look at the data, and I am
 
 #### Milestone 2 (Aug Week 3 to Sep Week 4)
 
-https://huikang-lab.github.io/arc3-milestone-2/training.html?logpath=09-28-02-38&task=tr87-cd924810&run=0927-1715-20dd2d&trace=lv02&token=33261
+https://huikang-lab.github.io/arc3-milestone-2/training.html?logpath=09-28-02-38&task=tr87-cd924810&run=0927-1715-20dd2d&trace=lv02&token=5220
 
 These are my viewers as of Milestone 2: the rollouts, their filter scores, the training corpus, and the fine-tuning runs.
 This is a training example.
 Each token is shaded by how far training moved its logprob from the sampler's: green where the trained model likes it more, orange where it likes it less.
-The agent is also drawing the board in ASCII, which is the behavior I described in the harness section.
+Here the agent writes code to print the board as ASCII, even though it was already given the image, which is the behavior I described in the harness section.
+It writes code like this again and again in this trace.
 
-[![Milestone 2 training example](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/milestone-2-training.png)](https://huikang-lab.github.io/arc3-milestone-2/training.html?logpath=09-28-02-38&task=tr87-cd924810&run=0927-1715-20dd2d&trace=lv02&token=33261)
+[![Milestone 2 training example](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/milestone-2-training.png)](https://huikang-lab.github.io/arc3-milestone-2/training.html?logpath=09-28-02-38&task=tr87-cd924810&run=0927-1715-20dd2d&trace=lv02&token=5220)
 
 #### Coaching (Aug Week 3 to Sep Week 5)
 
@@ -301,13 +302,18 @@ https://huikang-lab.github.io/arc3-alternate-learning/rollouts.html?suite=k3&age
 
 #### On-policy rerolls (Oct Week 5)
 
-https://huikang-lab.github.io/arc3-trace-rl/cycles.html?logpath=10-31-02-56
+https://huikang-lab.github.io/arc3-trace-rl/retrace.html?logpath=10-31-02-56&cycle=8&suite=k3&task=m0r0-492f87ba&run=1016-2034-0a8e34&trace=lv01&token=5992
 
-This was my final YOLO run.
-It differs from the rerolls above in where the rerolls come from.
-Above, they were sampled once from the stock model, and the training ran offline over that fixed set of rulings.
-That drifted: the longer it trained, the further the likelihood fell.
-Here every cycle rerolls the points from the current model, has the teacher agent rule the rerolls, and trains 4 steps on the rulings.
-Over 8 cycles, the share of alternates ruled worse fell from about 9% to 5%, and the share ruled better rose from about 2.5% to 4.5%.
+In the previous iteration, I rerolled alternates on offline traces once, from the stock model, and trained on them for many steps.
+The alternates were on-policy only at the start, and went stale as the weights moved.
 
-[![On-policy cycles](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/trace-rl-cycles.png)](https://huikang-lab.github.io/arc3-trace-rl/cycles.html?logpath=10-31-02-56)
+What I am doing differently here is to regenerate the alternates after every weight update, from the current model.
+The stem of each tree is still the frozen offline trace.
+
+This was my final YOLO run (in hindsight I should have focused on inference and discovered expert pruning instead).
+
+This is one point in cycle 8.
+On the left is the frozen stem: after CLICK and SPACE did nothing, the agent decides to click the squares again.
+On the right are the 64 alternates the cycle-8 model generated from that point, and the teacher agent's ruling: 8 better, 54 neutral, 2 worse.
+
+[![A cycle-8 point with its regenerated alternates](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/trace-rl-retrace.png)](https://huikang-lab.github.io/arc3-trace-rl/retrace.html?logpath=10-31-02-56&cycle=8&suite=k3&task=m0r0-492f87ba&run=1016-2034-0a8e34&trace=lv01&token=5992)
