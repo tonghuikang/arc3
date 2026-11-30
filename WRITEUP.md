@@ -282,13 +282,14 @@ This is also the visualization from the harness section: each token is shaded by
 
 #### Rerolls at specific points (Oct Week 1 to Oct Week 5)
 
-https://huikang-lab.github.io/arc3-alternate-learning/labels.html?task=bp35-0a0ad940&level=1
+https://huikang-lab.github.io/arc3-alternate-learning/labels.html?task=g50t-5849a774&level=1
 
 This is the second post-training method, teaching the model ideal behavior at specific steps.
-Each bar is a trace of bp35 level 1, and each tick is a reroll point, coloured by its reroll reason.
+Each bar is a trace of g50t level 1, and each tick is a reroll point, coloured by its reroll reason.
+Above the bars, each reroll reason is listed with what it means.
 Across the 25 games, 12,404 points were rerolled and judged.
 
-[![Reroll points on bp35 level 1](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-labels.png)](https://huikang-lab.github.io/arc3-alternate-learning/labels.html?task=bp35-0a0ad940&level=1)
+[![Reroll points on g50t level 1](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-labels.png)](https://huikang-lab.github.io/arc3-alternate-learning/labels.html?task=g50t-5849a774&level=1)
 
 This is the toy example from the post-training section.
 At token 32,134 of bp35 level 1, the student decides to click all the greens.
