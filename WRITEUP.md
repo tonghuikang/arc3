@@ -192,12 +192,12 @@ When I post-train, I think these metrics are interesting to look at:
 #### Some things I learnt
 
 - Think in terms of token counts: rollout tokens, rollout throughput, training tokens, and training throughput.
-    I need to have a good intuition of how much throughput can I achieve on a machine.
+    I need to have a good intuition of how much throughput I can achieve on a machine.
     You do want to fix your throughput before training.
     If you have access to 24 GPU-hours, it is worth using 4 hours to double your throughput for the remaining 20 hours.
 - I should have started with toy models and toy problems before scaling up.
     My approach was to start with a big model and aim for a small improvement (not clicking all the greens in bp35).
-    Given that I was not successfuly to achieve the small improvement in the big model, I should have started with getting small improvements in the small model instead.
+    Given that I was not able to achieve the small improvement in the big model, I should have started with getting small improvements in the small model instead.
 - In 2026, you should bet that most Kagglers still do not know how to RL models.
     If your objective is to get a gold medal, you should focus your efforts and money on inference engineering.
     I still hope that there will be Kaggle competitions that focus on post-training.
