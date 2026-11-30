@@ -39,22 +39,22 @@ I do not think the above changes make the performance one standard deviation bet
 
 - I should have started from the Duck harness.
     I should have adopted many of the Duck harness's features earlier, such as showing the difference between the current frame and the next frame.
-- Tokens-in tokens-out is the correct format to save the data, even if you are not planning to post-train.
+- Tokens-in tokens-out is the correct format to save the data, even without plans to post-train.
 - Just give the agent what it wants.
     The agent frequently prints ASCII of the board instead of rendering an image.
-    This does not make sense to me if you look at which tokens the ASCII is composed of.
+    This does not make sense to me when I look at which tokens the ASCII is composed of.
     For a long time, I instructed the agent to avoid printing ASCII and gave it only tools to render images, only to have the agent print the ASCII.
     Eventually, when I see the agent frequently spending tokens to do something, I will just give the agent what it wants by providing helper methods.
     With the helper methods, the agent could probably use fewer tokens to do the same thing.
 - Tabulate how many tokens are wasted.
-    If the agent frequently wastes tokens or actions, think whether you can remind the agent to stop doing it.
-    For example, if the agent is frequently repeating the same path that leads to game over, you can add a reminder at game over.
+    If the agent frequently wastes tokens or actions, I should think about whether I can remind the agent to stop doing it.
+    For example, if the agent is frequently repeating the same path that leads to game over, I can add a reminder at game over.
 - Focus on iterating on what matters.
-    If you cannot prove that a prompt change is an improvement, there is no need to spend a lot of time on it.
+    If I cannot prove that a prompt change is an improvement, there is no need to spend a lot of time on it.
     I realized the system prompt is hard to iterate on.
-    Your change to the system prompt cannot easily influence the behavior of the 50th tool call.
+    A change to the system prompt cannot easily influence the behavior of the 50th tool call.
     The game over reminder is much easier to iterate on.
-    The upcoming agent reasoning after game over directly depends on your reminder.
+    The upcoming agent reasoning after game over directly depends on the reminder.
 
 
 # Inference
@@ -76,7 +76,7 @@ I already had this idea in Milestone 2, and I hoped that I could have won a priz
 
 I think many other teams also arrived at this idea as well.
 The idea is actually quite obvious.
-You look at your KV cache and you wonder whether you really need to keep all of them.
+I look at my KV cache and wonder whether I really need to keep all of them.
 Instead of keeping all the tokens in the context in the KV cache, the idea is to drop some of the KV cache.
 Furthermore, Qwen Sparse Attention already does not read most of the KV cache on every decode.
 
@@ -105,10 +105,10 @@ Cache eviction allows for:
 
 - Packing more decode sequences together to achieve higher throughput
 - Giving each session a fixed KV cache budget
-- No need to bin-pack or predict how many tokens you need to decode
+- No need to bin-pack or predict how many tokens each session needs to decode
 
 I would expect models to be trained with the ability to decide which parts of their cache to evict, instead of running compression.
-With this, you can effectively get models with unlimited context.
+With this, models can effectively have unlimited context.
 There is currently some research on cache engineering, and I expect this to make it into mainstream models someday.
 
 #### Some things I learnt
@@ -121,7 +121,7 @@ There is currently some research on cache engineering, and I expect this to make
 - I only discovered that I could use fp4 KV cache when I had only one submission left.
     It increased my throughput from about 880 to about 1300 output tokens per second without an apparent loss in points per token.
     Even though none of the prize-winning solutions used an fp4 cache, the 4th-highest published solution did manage to get above 20 points with an fp4 cache.
-- It is still quite amazing that you can take a 4-point solution up to probably 55 points with harness and inference engineering.
+- It is still quite amazing that harness and inference engineering can take a 4-point solution up to probably 55 points.
 
 
 # Post-training
@@ -130,12 +130,12 @@ There are two data generation methods I experimented with for this competition.
 
 #### Ideal trajectory generation
 
-You generate the student chain of thought paragraph by paragraph.
+I generate the student chain of thought paragraph by paragraph.
 At the end of each paragraph, another teacher agent decides which paragraph is better.
 The teacher agent can have access to all the privileged information such as the best sequence of moves and the pitfalls. 
 
 With such "coaching", the student agent solves the level with fewer tokens and actions.
-Then we can train on such sequences, and repeat.
+Then I can train on such sequences, and repeat.
 
 The teacher should also be self-improving too.
 After guiding the student to completion, the teacher should review whether they have made the correct decision.
@@ -146,7 +146,7 @@ This means the student is always making the correct move.
 Even though the tokens come from the student, it is still "off-policy", the student is training with the false assumption that it never makes mistakes.
 
 I moved on to the next idea, the student will act themselves.
-After the game is complete, we get the teacher to decide which of their actions is good.
+After the game is complete, I get the teacher to decide which of their actions is good.
 
 
 #### Teaching the model ideal behavior at specific steps
@@ -178,13 +178,13 @@ I should have generated many more sequences and alternate completions, to at lea
 When I post-train, I think these metrics are interesting to look at:
 
 - The entropy.
-    Are you merely training the model to make predictions with a different confidence?
-    If that is the case, you should just change the temperature parameter.
+    Am I merely training the model to make predictions with a different confidence?
+    If that is the case, I should just change the temperature parameter.
 - Compare the training loss with the reference loss.
     Training loss alone is very noisy; it depends greatly on the tokens.
-    You need to obtain the reference loss.
-    At scale you might not want to do this for every token, but it is an indicator of whether you are training your model to predict the tokens with higher likelihood.
-    Naively, when you train on a set of better sequences, you should get a better difference on a held-out set of sequences.
+    I need to obtain the reference loss.
+    At scale I might not want to do this for every token, but it is an indicator of whether I am training my model to predict the tokens with higher likelihood.
+    Naively, when I train on a set of better sequences, I should get a better difference on a held-out set of sequences.
 
 #### Money spent
 
@@ -194,13 +194,13 @@ When I post-train, I think these metrics are interesting to look at:
 
 - Think in terms of token counts: rollout tokens, rollout throughput, training tokens, and training throughput.
     I need to have a good intuition of how much throughput I can achieve on a machine.
-    You do want to fix your throughput before training.
-    If you have access to 24 GPU-hours, it is worth using 4 hours to double your throughput for the remaining 20 hours.
+    I do want to fix my throughput before training.
+    If I have access to 24 GPU-hours, it is worth using 4 hours to double my throughput for the remaining 20 hours.
 - I should have started with toy models and toy problems before scaling up.
     My approach was to start with a big model and aim for a small improvement (not clicking all the greens in bp35).
     Given that I was not able to achieve the small improvement in the big model, I should have started with getting small improvements in the small model instead.
-- In 2026, you should bet that most Kagglers still do not know how to RL models.
-    If your objective is to get a gold medal, you should focus your efforts and money on inference engineering.
+- In 2026, I should bet that most Kagglers still do not know how to RL models.
+    If my objective is to get a gold medal, I should focus my efforts and money on inference engineering.
     I still hope that there will be Kaggle competitions that focus on post-training.
     (I have some comments on the Gemma 4 Developer Agent Competition, but the competition has not ended yet.)
 
@@ -218,15 +218,15 @@ I have expected myself to perform much better in the final leaderboard.
     I should not be limited to the ideas that I am familiar with.
     AI tools can help me understand advanced concepts that I have no prior experience in.
 - Ask for the upper bound of performance.
-    I should have to have a good understanding why the system is not achieving optimal throughput.
-    You want to enforce an accounting system, instead of asking for measurement every now and then.
+    I should have a good understanding why the system is not achieving optimal throughput.
+    I want to enforce an accounting system, instead of asking for measurement every now and then.
 - Actually try to break down and understand the system.
     I did try to understand how much HBM is spent between weights, KV cache, and hidden states, in my Milestone 2 solution comparison.
     If I had broken down how much memory is used by the experts, I could have arrived at the conclusion that experts can be pruned.
 - Just try getting the agent to implement a baseline.
-    You get to see what other competitors are experiencing.
+    I get to see what other competitors are experiencing.
 - I should invest in a better memory system.
-    You want a system that does not make the same mistake twice, and understands your preferences.
+    I want a system that does not make the same mistake twice, and understands my preferences.
     There are multiple times I needed to tell the agent that individual latency does not matter, only throughput matters.
 - I should invest in a better agent harness.
     There are many times the agent provided a final reply, when I simply point to something in their reply and ask "are you sure", they often backtracked on their reply.
@@ -238,7 +238,7 @@ I have expected myself to perform much better in the final leaderboard.
     Kaggle CLI is essential for my work.
     I no longer personally run notebooks on Kaggle anymore.
     However, the agent does not have a complete knowledge of the Kaggle CLI.
-    For example, you cannot cancel a GPU run with the Kaggle CLI.
+    For example, the Kaggle CLI cannot cancel a GPU run.
     I should rigorously document the details of Kaggle CLI.
 
 
