@@ -13,9 +13,9 @@ Key ideas
 - fp4 cache
 - No MTP (so that I can have one Mamba state per session, which allows me to decode more in parallel)
 - Lightly tuned model
-    On the same harness, the stock model scored [33.99, 27.93] and my fine-tune scored [31.25, 37.92, 36.27, 35.77] on the public leaderboard.
+    On the same harness, the stock model scored [33.99, 27.93] and my fine-tune scored [31.25, 37.92, 36.27, 35.77] on the public leaderboard. I do not think this is a significant evidence of better performance.
 
-I will organize my writeup into multiple sections: harness, inference, post-training, AI coding.
+I will organize my writeup into multiple sections: harness, inference, post-training, AI coding, and some screenshots that I want to share and describe.
 
 
 # Harness
@@ -44,7 +44,7 @@ I do not think the above changes make the performance one standard deviation bet
     The agent frequently prints ASCII of the board instead of rendering an image.
     This does not make sense to me if you look at which tokens the ASCII is composed of.
     For a long time, I instructed the agent to avoid printing ASCII and gave it only tools to render images, only to have the agent print the ASCII.
-    Eventually, when I see the agent frequently spending tokens to do something, I will just give the agent what it wants by providing a helper methods.
+    Eventually, when I see the agent frequently spending tokens to do something, I will just give the agent what it wants by providing helper methods.
     With the helper methods, the agent could probably use fewer tokens to do the same thing.
 - Tabulate how many tokens are wasted.
     If the agent frequently wastes tokens or actions, think whether you can remind the agent to stop doing it.
@@ -122,7 +122,7 @@ There is currently some research on cache engineering, and I expect this to make
 
 # Post-training
 
-There are two data generations methods I experimented with for this competition.
+There are two data generation methods I experimented with for this competition.
 
 #### Ideal trajectory generation
 
@@ -137,7 +137,7 @@ The teacher should also be self-improving too.
 After guiding the student to completion, the teacher should review whether they have made the correct decision.
 If there are decisions that are obviously wrong, instructions should be improved.
 
-However, I discovered that this is bad idea.
+However, I discovered that this is a bad idea.
 This means the student is always making the correct move.
 Even though the tokens come from the student, it is still "off-policy", the student is training with the false assumption that it never makes mistakes.
 
@@ -147,14 +147,14 @@ After the game is complete, we get the teacher to decide which of their actions 
 
 #### Teaching the model ideal behavior at specific steps
 
-The idea here is to take a raw student traces, and annotate the parts where the student could have done better, and train on the better tokens.
+The idea here is to take raw student traces, and annotate the parts where the student could have done better, and train on the better tokens.
 
 These are the steps involved
 
 - Take the (already tokenized) traces from the Kaggle runs.
 - Select spans where I think the agent could have improved.
     In my toy example, I am training the model NOT to click on all green objects in Game bp35 level 1.
-    I also trained the model to not to do extensive meter reasoning, which wastes tokens.
+    I also trained the model not to do extensive meter reasoning, which wastes tokens.
 - Run inference to reroll from the start of the spans.
 - Get another agent to select the better spans.
 - Train to produce the better spans (and maybe train to avoid the worse spans).
@@ -164,9 +164,9 @@ In theory, this should work.
 I also hope that this is how we will post-train models: take traces from production and learn what could have been done better.
 This should provide far more specific signal than rewarding or penalizing a full sequence.
 
-However, I was not able to make this successful as well.
+However, I was not able to make this successful either.
 I think the amount of data I have used was too little.
-I should have generated much more sequences and alternate completions, so at least prove that I can teach the model one thing.
+I should have generated many more sequences and alternate completions, to at least prove that I can teach the model one thing.
 
 
 #### Metrics
@@ -244,7 +244,7 @@ I would have learnt more this way, instead of asking to "increase overall throug
 - I should invest in a better agent harness.
     There are many times the agent provided a final reply, when I simply point to something in their reply and ask "are you sure", they often backtracked on their reply.
     I would expect the agent to review their own work before answering me.
-    There are many answers where I expect the answer to verbatim recall from their context.
+    There are many answers where I expect the answer to be recalled verbatim from their context.
     However, the agent needs to think for a long time before answering me.
     The model is already capable, but interacting with the agent is still a frustrating experience.
 - I should invest in a better environment.
@@ -252,7 +252,7 @@ I would have learnt more this way, instead of asking to "increase overall throug
     I no longer personally run notebooks on Kaggle anymore.
     However, the agent does not have a complete knowledge of the Kaggle CLI.
     For example, you cannot cancel a GPU run with the Kaggle CLI.
-    I should rigourously document the details of Kaggle CLI.
+    I should rigorously document the details of Kaggle CLI.
 
 
 # Screenshots
