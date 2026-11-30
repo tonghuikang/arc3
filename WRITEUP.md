@@ -13,7 +13,7 @@ Key ideas
 - fp4 cache
 - No MTP (so that I can have one Mamba state per session, which allows me to decode more in parallel)
 - Lightly tuned model
-    On the same harness, the stock model scored [33.99, 27.93] and my fine-tune scored [31.25, 37.92, 36.27, 35.77] on the public leaderboard. I do not think this is a significant evidence of better performance.
+    On the same harness, the stock model scored [33.99, 27.93] and my fine-tune scored [31.25, 37.92, 36.27, 35.77] on the public leaderboard. I do not think this is significant evidence of better performance.
 
 I will organize my writeup into multiple sections: harness, inference, post-training, AI coding, and some screenshots that I want to share and describe.
 
@@ -81,8 +81,11 @@ Instead of keeping all the tokens in the context in the KV cache, the idea is to
 Furthermore, Qwen Sparse Attention already does not read most of the KV cache on every decode.
 
 I also made a visualization on what KV cache is being evicted: https://tonghuikang.github.io/cache-eviction/arc-agi-3
+
+(insert screenshots here)
+
 Each token is shaded by how many of the 12 attention layers still hold it.
-You can see some correlation between what was evicted and what was retained.
+You can see some correlation between what was retained and what was useful.
 
 #### How my cache eviction works
 
@@ -189,17 +192,14 @@ When I post-train, I think these metrics are interesting to look at:
 #### Some things I learnt
 
 - Think in terms of token counts: rollout tokens, rollout throughput, training tokens, and training throughput.
-- You do want to fix your throughput before training.
+    I need to have a good intuition of how much throughput can I achieve on a machine.
+    You do want to fix your throughput before training.
     If you have access to 24 GPU-hours, it is worth using 4 hours to double your throughput for the remaining 20 hours.
-- My approach has been to start with a big model and small improvements.
+- I should have started trying to train toy models and toy problems first.
+    I think I should build a better intuition on what successful post-training is like, before training larger models.
+    My approach has been to start with a big model and small improvements.
     If the big model can learn the small improvements, you have the confidence to throw more GPU resources at the problem.
     The issue with starting with small models is that they cannot achieve even the small improvements.
-- I think it is good to have hands-on experience with how difficult post-training is, instead of theorizing about what post-training should be.
-- I think post-training publications post a sample of their traces on GitHub.
-    You can host 1GB of data on GitHub Pages for free.
-- I should have started trying to train toy models first, before scaling up.
-    I think I should build a better intuition on what successful post-training is like, before training larger models.
-    However, it is difficult for ARC-AGI-3, where you need to start with a powerful model.
 - In 2026, you should bet that most Kagglers still do not know how to RL models.
     If your objective is to get a gold medal, you should focus your efforts and money on inference engineering.
     I still hope that there will be Kaggle competitions that focus on post-training.
