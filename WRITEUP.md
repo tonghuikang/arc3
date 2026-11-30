@@ -82,10 +82,11 @@ Furthermore, Qwen Sparse Attention already does not read most of the KV cache on
 
 I also made a visualization on what KV cache is being evicted: https://tonghuikang.github.io/cache-eviction/arc-agi-3
 
-(insert screenshots here)
+![What was evicted](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/eviction-visualization.png)
 
 Each token is shaded by how many of the 12 attention layers still hold it.
 You can see some correlation between what was retained and what was useful.
+In this excerpt, the repeated "did not produce a change in the frames" outputs are faint, so most layers have evicted them.
 
 #### How my cache eviction works
 
@@ -257,10 +258,50 @@ I would have learnt more this way, instead of asking to "increase overall throug
 
 I have heavily invested in a system that allows me to look at the data, and I am sharing these with you.
 
+#### Milestone 2
+
 https://huikang-lab.github.io/arc3-milestone-2
+
+These are my viewers as of Milestone 2: the rollouts, their filter scores, the training corpus, and the fine-tuning runs.
+This is a training example.
+Each token is shaded by how far training moved its logprob from the sampler's: green where the trained model likes it more, orange where it likes it less.
+The agent is also drawing the board in ASCII, which is the behavior I described in the harness section.
+
+![Milestone 2 training example](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/milestone-2-training.png)
+
+#### Coaching
 
 https://huikang-lab.github.io/arc3-coach
 
-https://huikang-lab.github.io/arc3-trace-rl
+This is the ideal trajectory generation from the post-training section.
+At each call, the student samples candidate paragraphs, and the teacher picks one.
+The right panel shows the teacher's reasoning and the candidate it chose.
+This is also the visualization from the harness section: each token is shaded by how unlikely the model found it, and you can mouse over any token.
+
+![Coached rollout](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/coach-coaching.png)
+
+#### Rerolls at specific points
 
 https://huikang-lab.github.io/arc3-alternate-learning
+
+This is the second post-training method, teaching the model ideal behavior at specific steps.
+Each bar is a trace of bp35 level 1, and each tick is a reroll point, coloured by its reroll reason.
+Across the 25 games, 12,404 points were rerolled and judged.
+
+![Reroll points on bp35 level 1](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-labels.png)
+
+This is the toy example from the post-training section.
+At token 32,134 of bp35 level 1, the student decides to click all the greens.
+The right panel shows the reroll reason, the ruling, and the alternates sampled from that point.
+
+![The click-all-greens reroll point](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-reroll.png)
+
+#### On-policy rerolls
+
+https://huikang-lab.github.io/arc3-trace-rl
+
+The rerolls above were sampled once from the stock model.
+Here every cycle rerolls the points from the current model, has the teacher agent rule the rerolls, and trains 4 steps on the rulings.
+Over 8 cycles, the share of alternates ruled worse fell from about 9% to 5%, and the share ruled better rose from about 2.5% to 4.5%.
+
+![On-policy cycles](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/trace-rl-cycles.png)
