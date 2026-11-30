@@ -310,10 +310,6 @@ The alternates were on-policy only at the start, and went stale as the weights m
 What I am doing differently here is to regenerate the alternates after every weight update, from the current model.
 The stem of each tree is still the frozen offline trace.
 
-This was my final YOLO run (in hindsight I should have focused on inference and discovered expert pruning instead).
-
-This is one point in cycle 8.
-On the left is the frozen stem: after CLICK and SPACE did nothing, the agent decides to click the squares again.
-On the right are the 64 alternates the cycle-8 model generated from that point, and the teacher agent's ruling: 8 better, 54 neutral, 2 worse.
-
 [![A cycle-8 point with its regenerated alternates](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/trace-rl-retrace.png)](https://huikang-lab.github.io/arc3-trace-rl/retrace.html?logpath=10-31-02-56&cycle=8&suite=k3&task=m0r0-492f87ba&run=1016-2034-0a8e34&trace=lv01&token=5992)
+
+This was my final YOLO run (in hindsight I should have focused on inference and discovered fp4 cache and expert pruning instead).
