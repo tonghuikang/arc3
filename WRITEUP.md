@@ -80,13 +80,13 @@ You look at your KV cache and you wonder whether you really need to keep all of 
 Instead of keeping all the tokens in the context in the KV cache, the idea is to drop some of the KV cache.
 Furthermore, Qwen Sparse Attention already does not read most of the KV cache on every decode.
 
-I also made a visualization on what KV cache is being evicted: https://tonghuikang.github.io/cache-eviction/arc-agi-3
+I also made a visualization on what KV cache is being evicted: https://tonghuikang.github.io/cache-eviction/arc-agi-3/?focus=retained&pos=1794
 
-![What was evicted](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/eviction-visualization.png)
+[![What was evicted](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/eviction-visualization.png)](https://tonghuikang.github.io/cache-eviction/arc-agi-3/?focus=retained&pos=1794)
 
 Each token is shaded by how many of the 12 attention layers still hold it.
 You can see some correlation between what was retained and what was useful.
-In this excerpt, the repeated "did not produce a change in the frames" outputs are faint, so most layers have evicted them.
+In this frame, most of the background is evicted, but the features, such as the rotated L, are not.
 
 #### How my cache eviction works
 
@@ -258,7 +258,7 @@ I would have learnt more this way, instead of asking to "increase overall throug
 
 I have heavily invested in a system that allows me to look at the data, and I am sharing these with you.
 
-#### Milestone 2
+#### Milestone 2 (Aug Week 3 to Sep Week 4)
 
 https://huikang-lab.github.io/arc3-milestone-2
 
@@ -269,7 +269,7 @@ The agent is also drawing the board in ASCII, which is the behavior I described 
 
 ![Milestone 2 training example](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/milestone-2-training.png)
 
-#### Coaching
+#### Coaching (Aug Week 3 to Sep Week 5)
 
 https://huikang-lab.github.io/arc3-coach
 
@@ -280,7 +280,7 @@ This is also the visualization from the harness section: each token is shaded by
 
 ![Coached rollout](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/coach-coaching.png)
 
-#### Rerolls at specific points
+#### Rerolls at specific points (Oct Week 1 to Oct Week 5)
 
 https://huikang-lab.github.io/arc3-alternate-learning
 
@@ -296,7 +296,7 @@ The right panel shows the reroll reason, the ruling, and the alternates sampled 
 
 ![The click-all-greens reroll point](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-reroll.png)
 
-#### On-policy rerolls
+#### On-policy rerolls (Oct Week 5)
 
 https://huikang-lab.github.io/arc3-trace-rl
 
