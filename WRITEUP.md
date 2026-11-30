@@ -260,48 +260,53 @@ I have heavily invested in a system that allows me to look at the data, and I am
 
 #### Milestone 2 (Aug Week 3 to Sep Week 4)
 
-https://huikang-lab.github.io/arc3-milestone-2
+https://huikang-lab.github.io/arc3-milestone-2/training.html?logpath=09-28-02-38&task=tr87-cd924810&run=0927-1715-20dd2d&trace=lv02&token=33261
 
 These are my viewers as of Milestone 2: the rollouts, their filter scores, the training corpus, and the fine-tuning runs.
 This is a training example.
 Each token is shaded by how far training moved its logprob from the sampler's: green where the trained model likes it more, orange where it likes it less.
 The agent is also drawing the board in ASCII, which is the behavior I described in the harness section.
 
-![Milestone 2 training example](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/milestone-2-training.png)
+[![Milestone 2 training example](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/milestone-2-training.png)](https://huikang-lab.github.io/arc3-milestone-2/training.html?logpath=09-28-02-38&task=tr87-cd924810&run=0927-1715-20dd2d&trace=lv02&token=33261)
 
 #### Coaching (Aug Week 3 to Sep Week 5)
 
-https://huikang-lab.github.io/arc3-coach
+https://huikang-lab.github.io/arc3-coach/rollouts.html?suite=k3&task=su15-1944f8ab&run=0929-1509-c03d8b&trace=lv01&call=2
 
 This is the ideal trajectory generation from the post-training section.
 At each call, the student samples candidate paragraphs, and the teacher picks one.
 The right panel shows the teacher's reasoning and the candidate it chose.
 This is also the visualization from the harness section: each token is shaded by how unlikely the model found it, and you can mouse over any token.
 
-![Coached rollout](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/coach-coaching.png)
+[![Coached rollout](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/coach-coaching.png)](https://huikang-lab.github.io/arc3-coach/rollouts.html?suite=k3&task=su15-1944f8ab&run=0929-1509-c03d8b&trace=lv01&call=2)
 
 #### Rerolls at specific points (Oct Week 1 to Oct Week 5)
 
-https://huikang-lab.github.io/arc3-alternate-learning
+https://huikang-lab.github.io/arc3-alternate-learning/labels.html?task=bp35-0a0ad940&level=1
 
 This is the second post-training method, teaching the model ideal behavior at specific steps.
 Each bar is a trace of bp35 level 1, and each tick is a reroll point, coloured by its reroll reason.
 Across the 25 games, 12,404 points were rerolled and judged.
 
-![Reroll points on bp35 level 1](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-labels.png)
+[![Reroll points on bp35 level 1](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-labels.png)](https://huikang-lab.github.io/arc3-alternate-learning/labels.html?task=bp35-0a0ad940&level=1)
 
 This is the toy example from the post-training section.
 At token 32,134 of bp35 level 1, the student decides to click all the greens.
 The right panel shows the reroll reason, the ruling, and the alternates sampled from that point.
 
-![The click-all-greens reroll point](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-reroll.png)
+https://huikang-lab.github.io/arc3-alternate-learning/rollouts.html?suite=k3&agent=qwette&task=bp35-0a0ad940&run=1016-2034-ac4761&trace=lv01&token=32134
+
+[![The click-all-greens reroll point](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/alternate-learning-reroll.png)](https://huikang-lab.github.io/arc3-alternate-learning/rollouts.html?suite=k3&agent=qwette&task=bp35-0a0ad940&run=1016-2034-ac4761&trace=lv01&token=32134)
 
 #### On-policy rerolls (Oct Week 5)
 
-https://huikang-lab.github.io/arc3-trace-rl
+https://huikang-lab.github.io/arc3-trace-rl/cycles.html?logpath=10-31-02-56
 
-The rerolls above were sampled once from the stock model.
+This was my final YOLO run.
+It differs from the rerolls above in where the rerolls come from.
+Above, they were sampled once from the stock model, and the training ran offline over that fixed set of rulings.
+That drifted: the longer it trained, the further the likelihood fell.
 Here every cycle rerolls the points from the current model, has the teacher agent rule the rerolls, and trains 4 steps on the rulings.
 Over 8 cycles, the share of alternates ruled worse fell from about 9% to 5%, and the share ruled better rose from about 2.5% to 4.5%.
 
-![On-policy cycles](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/trace-rl-cycles.png)
+[![On-policy cycles](https://raw.githubusercontent.com/tonghuikang/arc3/master/screenshots/trace-rl-cycles.png)](https://huikang-lab.github.io/arc3-trace-rl/cycles.html?logpath=10-31-02-56)
